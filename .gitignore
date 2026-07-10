@@ -17,3 +17,14 @@ exports/
 *.key
 *.pptx
 *.pdf
+
+# Room-booking prototype (local dev only)
+room-booking/.venv/
+room-booking/booking.db
+room-booking/__pycache__/
+room-booking/app/__pycache__/
+
+# Room-booking multi-service prototype (local dev only)
+room-booking-multiservice/.venv/
+room-booking-multiservice/**/*.db
+room-booking-multiservice/**/__pycache__/

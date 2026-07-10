@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Room Booking</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <main>
+    <h1>Room Booking</h1>
+
+    <section id="message" class="message hidden" role="status"></section>
+
+    <form id="booking-form">
+      <label>
+        Room
+        <select id="room-select" required></select>
+      </label>
+
+      <label>
+        Date
+        <input type="date" id="date-input" required />
+      </label>
+
+      <label>
+        Your name
+        <input type="text" id="name-input" placeholder="Jane Doe" required />
+      </label>
+
+      <fieldset>
+        <legend>Time slot</legend>
+        <div id="slot-grid" class="slot-grid">
+          <p class="hint">Pick a room and date to see available slots.</p>
+        </div>
+      </fieldset>
+
+      <button type="submit" id="book-button" disabled>Book room</button>
+    </form>
+  </main>
+
+  <script src="/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Confirmation Feed</title>
+  <style>
+    body { font-family: system-ui, sans-serif; max-width: 32rem; margin: 2rem auto; padding: 0 1rem; }
+    h1 { font-size: 1.5rem; }
+    ul { list-style: none; padding: 0; }
+    li { padding: 0.6rem; border: 1px solid #ccc; border-radius: 4px; margin-bottom: 0.5rem; }
+    .empty { color: #666; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Confirmation Feed</h1>
+    <p>This is the notification service's own record of confirmed bookings.
+       It never reads the booking database directly &mdash; every row here
+       arrived as an HTTP call from the booking service.</p>
+    <ul id="feed"><li class="empty">Loading...</li></ul>
+  </main>
+
+  <script>
+    async function loadFeed() {
+      const response = await fetch("/notifications");
+      const items = await response.json();
+      const feed = document.getElementById("feed");
+
+      if (items.length === 0) {
+        feed.innerHTML = `<li class="empty">No confirmations yet.</li>`;
+        return;
+      }
+
+      feed.innerHTML = items
+        .map(
+          (item) => `
+          <li>
+            <strong>${item.room_name}</strong> &mdash; ${item.date} at ${item.time}
+            for ${item.name}
+            <br /><small>received ${item.received_at}</small>
+          </li>
+        `
+        )
+        .join("");
+    }
+
+    loadFeed();
+    setInterval(loadFeed, 3000);
+  </script>
+</body>
+</html>
