@@ -7,20 +7,25 @@
 </head>
 <body>
   <main>
-    <h1>Room Booking</h1>
+    <header>
+      <h1>Room Booking</h1>
+      <p class="subtitle">Pick a room, date, and time to reserve it.</p>
+    </header>
 
     <section id="message" class="message hidden" role="status"></section>
 
     <form id="booking-form">
-      <label>
-        Room
-        <select id="room-select" required></select>
-      </label>
+      <div class="field-row">
+        <label>
+          Room
+          <select id="room-select" required></select>
+        </label>
 
-      <label>
-        Date
-        <input type="date" id="date-input" required />
-      </label>
+        <label>
+          Date
+          <input type="date" id="date-input" required />
+        </label>
+      </div>
 
       <label>
         Your name

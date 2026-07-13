@@ -245,6 +245,9 @@ same five rules.
 
 ---
 
-*This document reflects the plan only — no code has been written or
-committed yet. It is ready to be turned into slides/visuals and reviewed
-before implementation begins.*
+*This plan has been implemented and committed (`room-booking/`), along with
+a second, multi-service variant (`room-booking-multiservice/`) previewed in
+section 12. All five acceptance criteria in section 9 have been verified
+against the running monolith. Remaining: the visual aids called out
+throughout this document, and an equivalent write-up for the multi-service
+variant.*
